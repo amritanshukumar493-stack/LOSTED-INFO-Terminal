@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LOSTED EVERYTHING | TERMINAL</title>
+    <style>
+        body { background-color: #000; color: #0f0; font-family: 'Courier New', monospace; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; margin: 0; overflow: hidden; }
+        #terminal { width: 90%; max-width: 800px; height: 400px; background: rgba(0, 20, 0, 0.95); border: 1px solid #0f0; padding: 20px; box-shadow: 0 0 20px #0f0; overflow-y: auto; }
+        .glitch { font-size: 24px; text-align: center; color: #0f0; text-shadow: 0 0 10px #0f0; margin-bottom: 20px; text-transform: uppercase; letter-spacing: 3px; }
+        .line { margin-bottom: 8px; border-right: 2px solid #0f0; white-space: nowrap; overflow: hidden; width: 0; animation: typing 1.5s steps(40) forwards; }
+        @keyframes typing { from { width: 0; } to { width: 100%; } }
+        .data-found { color: #fff; text-shadow: 0 0 5px #fff; }
+        .footer { margin-top: 20px; font-size: 12px; color: rgba(0, 255, 0, 0.5); }
+    </style>
+</head>
+<body>
+
+    <div class="glitch">⬎̸ 𝐋𝚶𝛅𝚻𝚬𝐃 𝐄𝐕𝐄𝐑𝐘𝐓𝐇𝐈𝐍𝐆 ❜</div>
+
+    <div id="terminal">
+        <div id="output"></div>
+    </div>
+
+    <div class="footer">SYSTEM MAINTAINED BY @LOSTED_EVERx</div>
+
+    <script>
+        // URL se number nikalne ka logic: ?number=9087654321
+        const urlParams = new URLSearchParams(window.location.search);
+        const targetNum = urlParams.get('number') || "9087654321";
+
+        const output = document.getElementById('output');
+
+        async function fetchOSINT() {
+            addMsg("> [SYSTEM] Initializing Losted Exploit...");
+            await sleep(1000);
+            addMsg("> [INFO] Accessing SB-SAKIB Fast Nodes...");
+            await sleep(1000);
+            addMsg(`> [TARGET] Identifying: +91-${targetNum}`);
+            
+            try {
+                // API Call
+                const response = await fetch(`https://sbsakib.eu.cc/apis/num_info?key=Test&number=${targetNum}`);
+                const data = await response.text();
+                
+                await sleep(1500);
+                addMsg("━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━");
+                addMsg(`> [SUCCESS] DATA EXTRACTED:`);
+                addMsg(`> <span class="data-found">${data}</span>`);
+                addMsg("━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━");
+                addMsg("> [STATUS] EXPLOIT COMPLETED.");
+            } catch (err) {
+                addMsg("> [ERROR] NODE TIMEOUT. SYSTEM CRITICAL.");
+            }
+        }
+
+        function addMsg(text) {
+            const div = document.createElement('div');
+            div.className = 'line';
+            div.innerHTML = text;
+            output.appendChild(div);
+        }
+
+        function sleep(ms) { return new Promise(resolve => setTimeout(resolve, ms)); }
+
+        window.onload = fetchOSINT;
+    </script>
+</body>
+</html>
